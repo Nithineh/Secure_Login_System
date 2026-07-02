@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login System - 2FA Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-card">
+        <div class="shield-icon">🔑</div>
+        <h2 class="title text-center">Two-Factor Authentication</h2>
+        <p class="tagline text-center">A verification code has been printed to the server's console terminal. Please enter it below to complete your login.</p>
+
+        <!-- Flash messages block -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('auth.verify_2fa') }}" method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="otp">Verification Code</label>
+                <input type="text" id="otp" name="otp" placeholder="Enter 6-digit code" required autocomplete="off" autofocus maxlength="6">
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Verify & Log In</button>
+        </form>
+        
+        <p class="auth-footer text-center">
+            <a href="{{ url_for('auth.login') }}">Back to Log In</a>
+        </p>
+    </div>
+</body>
+</html>

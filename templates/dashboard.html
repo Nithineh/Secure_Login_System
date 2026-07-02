@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login System - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-card text-center">
+        <div class="user-avatar">👤</div>
+        <h1 class="title">Welcome, {{ username }}!</h1>
+        <p class="tagline">You have successfully authenticated with 2FA enabled. This is your secure user dashboard area.</p>
+        
+        <!-- Flash messages block -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="dashboard-details">
+            <p><strong>Status:</strong> Logged In (Secure Session)</p>
+            <p><strong>Database ID:</strong> #{{ user_id }}</p>
+        </div>
+
+        <div class="button-group">
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Log Out</a>
+        </div>
+    </div>
+</body>
+</html>
